@@ -35,8 +35,10 @@ const TypewriterEffect: React.FC<TypewriterEffectProps> = ({
     if (!isDeleting && text === currentWord) {
       timer = setTimeout(() => setIsDeleting(true), pauseTime);
     } else if (isDeleting && text === "") {
-      setIsDeleting(false);
-      setCurrentWordIndex((prev) => (prev + 1) % words.length);
+      timer = setTimeout(() => {
+        setIsDeleting(false);
+        setCurrentWordIndex((prev) => (prev + 1) % words.length);
+      }, deletingSpeed);
     } else {
       timer = setTimeout(handleTyping, isDeleting ? deletingSpeed : typingSpeed);
     }

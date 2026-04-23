@@ -2,7 +2,7 @@
 
 import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Menu, X } from 'lucide-react';
+import { Menu, Moon, Sun, X } from 'lucide-react';
 import { clsx } from 'clsx';
 
 const Header = () => {
@@ -41,12 +41,12 @@ const Header = () => {
     };
   }, [isHovered]);
 
-  useEffect(() => {
-    if (isHovered) {
-      setIsVisible(true);
-    } 
-  }, [isHovered]);
-
+  const toggleTheme = () => {
+    const currentTheme = document.documentElement.getAttribute('data-theme') === 'light' ? 'light' : 'dark';
+    const nextTheme = currentTheme === 'dark' ? 'light' : 'dark';
+    document.documentElement.setAttribute('data-theme', nextTheme);
+    window.localStorage.setItem('theme', nextTheme);
+  };
 
   const navLinks = [
     { name: 'Home', href: '#hero' },
@@ -69,7 +69,10 @@ const Header = () => {
 
   return (
     <nav
-      onMouseEnter={() => setIsHovered(true)}
+      onMouseEnter={() => {
+        setIsHovered(true);
+        setIsVisible(true);
+      }}
       onMouseLeave={() => setIsHovered(false)}
       className={clsx(
         "fixed top-0 left-0 right-0 z-50 transition-transform duration-500",
@@ -100,13 +103,42 @@ const Header = () => {
           ))}
         </div>
 
-        {/* Mobile Menu Button */}
-        <button 
-          className="md:hidden text-white mr-6"
-          onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
+        <button
+          type="button"
+          aria-label="Toggle theme"
+          onClick={toggleTheme}
+          className="hidden md:inline-flex items-center justify-center mr-4 p-3 rounded-full bg-white/5 border border-white/10 text-gray-300 hover:text-white hover:bg-white/10 transition-colors"
         >
-          {isMobileMenuOpen ? <X size={32} /> : <Menu size={32} />}
+          <span className="theme-icon-sun">
+            <Sun size={22} />
+          </span>
+          <span className="theme-icon-moon">
+            <Moon size={22} />
+          </span>
         </button>
+
+        {/* Mobile Menu Button */}
+        <div className="md:hidden flex items-center gap-2 mr-2">
+          <button
+            type="button"
+            aria-label="Toggle theme"
+            onClick={toggleTheme}
+            className="inline-flex items-center justify-center p-2 rounded-full bg-white/5 border border-white/10 text-white"
+          >
+            <span className="theme-icon-sun">
+              <Sun size={22} />
+            </span>
+            <span className="theme-icon-moon">
+              <Moon size={22} />
+            </span>
+          </button>
+          <button 
+            className="text-white mr-4"
+            onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
+          >
+            {isMobileMenuOpen ? <X size={32} /> : <Menu size={32} />}
+          </button>
+        </div>
       </div>
 
       {/* Mobile Menu Overlay */}

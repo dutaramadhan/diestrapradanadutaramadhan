@@ -13,11 +13,11 @@ const Footer = () => {
         <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-10">
           
           <div className="max-w-2xl">
-            <h2 className="text-2xl md:text-4xl font-bold mb-6 bg-clip-text text-transparent bg-gradient-to-r from-white to-purple-500">
-              Let's Work Together
+            <h2 className="footer-title-gradient text-2xl md:text-4xl font-bold mb-6">
+              Let&apos;s Work Together
             </h2>
             <p className="text-lg text-gray-400 mb-8 max-w-lg">
-              I'm always open to discussing product design work or partnership opportunities.
+              I&apos;m always open to discussing product design work or partnership opportunities.
             </p>
             
             <div className="flex flex-col gap-4 text-gray-300">

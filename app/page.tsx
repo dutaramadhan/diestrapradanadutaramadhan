@@ -7,11 +7,10 @@ import Awards from "./components/Award";
 import Skills from "./components/Skills";
 
 import Footer from "./components/Footer";
-import { AwardIcon } from "lucide-react";
 
 export default function Home() {
   return (
-    <main className="relative min-h-screen text-white">
+    <main className="relative min-h-screen">
       <Background />
       <Header />
       

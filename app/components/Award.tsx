@@ -3,7 +3,7 @@
 import { portfolioData } from '../data/portfolio';
 import Section from './Section';
 import { motion } from 'framer-motion';
-import { Folder, Award } from 'lucide-react';
+import { Award } from 'lucide-react';
 
 const Awards = () => {
   return (

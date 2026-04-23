@@ -17,8 +17,24 @@ const spaceGrotesk = Space_Grotesk({
 
 export const metadata: Metadata = {
   title: "Diestra Pradana Duta Ramadhan | Portfolio",
-  description: "Portfolio of Diestra Pradana Duta Ramadhan - Backend & AI Developer",
+  description:
+    "Portfolio of Diestra Pradana Duta Ramadhan - Backend & AI Developer",
 };
+
+const themeInitScript = `
+(() => {
+  try {
+    const storedTheme = window.localStorage.getItem("theme");
+    const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+    const theme = storedTheme === "light" || storedTheme === "dark"
+      ? storedTheme
+      : (prefersDark ? "dark" : "light");
+    document.documentElement.setAttribute("data-theme", theme);
+  } catch {
+    document.documentElement.setAttribute("data-theme", "dark");
+  }
+})();
+`;
 
 export default function RootLayout({
   children,
@@ -26,10 +42,11 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
+    <html lang="en" suppressHydrationWarning>
       <body
-        className={`${poppins.variable} ${spaceGrotesk.variable} antialiased bg-[#050510] text-white font-sans`}
+        className={`${poppins.variable} ${spaceGrotesk.variable} antialiased font-sans`}
       >
+        <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
         {children}
       </body>
     </html>
