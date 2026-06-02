@@ -13,7 +13,7 @@ export default function Home() {
     <main className="relative min-h-screen">
       <Background />
       <Header />
-      
+
       <div id="hero">
         <Hero />
       </div>
@@ -26,13 +26,16 @@ export default function Home() {
       <div id="education">
         <Education />
       </div>
-      <div id="projects">
+      {/* <div id="projects">
+        <Projects />
+      </div> */}
+      <div id="awards">
         <Awards />
       </div>
       <div id="skills">
         <Skills />
       </div>
-      
+
       <div id="contact">
         <Footer />
       </div>
