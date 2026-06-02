@@ -255,13 +255,13 @@ const Skills = () => {
                             <p className="text-base font-bold text-white">
                               {skill}
                             </p>
-                            <p className="mt-2 flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.16em] text-gray-400">
+                            {/* <p className="mt-2 flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.16em] text-gray-400">
                               <CheckCircle2
                                 size={13}
                                 className="text-emerald-300"
                               />
                               Available
-                            </p>
+                            </p> */}
                           </div>
                         </div>
                       </motion.div>
